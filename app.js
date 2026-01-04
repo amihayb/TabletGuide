@@ -26,7 +26,79 @@ let meds = [
     divide_details:"Do not divide.",
     important_warnings:"Delayed/enteric release. Crushing can cause dose dumping.",
     alternatives:"Use suspension or a different formulation if appropriate."
-  }
+  },
+  {
+    name:"Amoxicillin",
+    brand:"Amoxil",
+    ingredient:"Amoxicillin trihydrate",
+    category:"antibiotics",
+    crush:"Safe",
+    divide:"Safe",
+    crush_details:"Immediate-release tablets may be crushed and mixed with water or food. Stable in suspension for up to 14 days when refrigerated.",
+    divide_details:"Scored tablets can be divided. Use immediately after dividing to maintain stability.",
+    important_warnings:"Complete the full course of treatment even if symptoms improve. Do not use if allergic to penicillin.",
+    alternatives:"Amoxicillin oral suspension or chewable tablets are available."
+  },
+  {
+    name:"Sertraline",
+    brand:"Zoloft",
+    ingredient:"Sertraline hydrochloride",
+    category:"psychiatric",
+    crush:"Safe",
+    divide:"Safe",
+    crush_details:"Immediate-release tablets may be crushed and mixed with food or water. May have a bitter taste.",
+    divide_details:"Scored tablets can be divided. Use a pill cutter for accurate splitting.",
+    important_warnings:"Do not stop abruptly; taper gradually under medical supervision. May cause drowsiness initially.",
+    alternatives:"Sertraline oral solution is available."
+  },
+  {
+    name:"Albuterol",
+    brand:"Ventolin",
+    ingredient:"Albuterol sulfate",
+    category:"respiratory",
+    crush:"Safe",
+    divide:"Safe",
+    crush_details:"Immediate-release tablets may be crushed and mixed with water or food if needed for administration.",
+    divide_details:"Scored tablets can be divided. Ensure accurate dosing for proper bronchodilation.",
+    important_warnings:"Monitor for increased heart rate or tremors. Use with caution in patients with heart conditions.",
+    alternatives:"Albuterol inhaler, nebulizer solution, or syrup formulations are available."
+  },
+  {
+    name:"Warfarin",
+    brand:"Coumadin",
+    ingredient:"Warfarin sodium",
+    category:"cardiovascular",
+    crush:"Safe",
+    divide:"Safe",
+    crush_details:"May be crushed if necessary, but exercise extreme caution due to narrow therapeutic index. Ensure accurate dosing.",
+    divide_details:"Scored tablets can be split, but use a pill cutter for accuracy. Inaccurate splitting can affect INR levels.",
+    important_warnings:"High-alert medication. Double-check dose & interactions. Monitor INR regularly. Avoid crushing if possible to maintain dose accuracy.",
+    alternatives:"Consult healthcare provider for alternative anticoagulants if crushing/dividing is problematic."
+  },
+  {
+    name:"Aspirin",
+    brand:"Bayer Aspirin",
+    ingredient:"Acetylsalicylic acid",
+    category:"analgesics",
+    crush:"Safe",
+    divide:"Safe",
+    crush_details:"Immediate-release tablets may be crushed and mixed with water or food. May cause stomach irritation if not enteric-coated.",
+    divide_details:"Scored tablets can be divided. Use immediately after dividing.",
+    important_warnings:"Do not use in children with viral infections (Reye's syndrome risk). May increase bleeding risk.",
+    alternatives:"Enteric-coated aspirin or chewable formulations are available to reduce stomach irritation."
+  },
+  {
+    name:"Metformin Extended Release",
+    brand:"Glucophage XR",
+    ingredient:"Metformin hydrochloride",
+    category:"diabetes",
+    crush:"Do Not",
+    divide:"Do Not",
+    crush_details:"Extended-release (XR). Crushing alters release profile and can cause dose dumping, leading to increased side effects.",
+    divide_details:"Extended-release (XR). Dividing alters release profile. Do not split extended-release tablets.",
+    important_warnings:"Extended-release (XR). Crushing alters release profile. Use immediate-release metformin if crushing is necessary.",
+    alternatives:"Metformin immediate-release tablets or oral solution are available if crushing is required."
+  },
 ];
 
 let state = { query:"", alpha:"All" };
