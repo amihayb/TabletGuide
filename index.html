@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TabletGuide – Crushing & Dividing Reference</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="name">TabletGuide</div>
+        <div class="sub">Crushing &amp; Dividing Reference</div>
+        <div class="sub" style="font-size:11px; margin-top:2px;">by Tal</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="openSearchBtn" title="Focus search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.3-4.3"></path>
+        </svg>
+        Search
+      </button>
+
+      <button class="btn" id="importBtn" title="Import CSV database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <path d="M7 10l5-5 5 5"/>
+          <path d="M12 5v14"/>
+        </svg>
+        Import Data
+      </button>
+
+      <input id="fileInput" type="file" accept=".csv,text/csv" style="display:none" />
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Tablet Crushing &amp; Dividing Guide</h1>
+    <p>Quick reference for safe medication administration practices</p>
+
+    <div class="searchWrap">
+      <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M21 21l-4.3-4.3"></path>
+      </svg>
+      <input id="searchInput" class="search" placeholder="Search by medication name, brand, or ingredient..." />
+    </div>
+  </section>
+
+  <div class="filters">
+    <svg class="funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"></path>
+    </svg>
+    <div class="chips" id="alphaChips"></div>
+  </div>
+
+  <div class="count" id="countText">Showing 0 medications</div>
+  <main class="grid" id="grid"></main>
+
+  <div class="hint">
+    Tip: Import a CSV with columns:
+    <b>name</b>, <b>brand</b>, <b>ingredient</b>, <b>category</b>, <b>crush</b>, <b>divide</b>,
+    <b>crush_details</b>, <b>divide_details</b>, <b>important_warnings</b>, <b>alternatives</b>.
+  </div>
+
+  <!-- Details modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Medication details">
+    <div class="modal">
+      <div class="modalHeader2">
+        <div>
+          <div class="modalTitle" id="mTitle">Medication</div>
+          <div class="modalBrand" id="mBrand"></div>
+          <div class="modalIng" id="mIng"></div>
+        </div>
+        <button class="closeX" id="closeModal" aria-label="Close">×</button>
+      </div>
+
+      <div class="modalBody2">
+        <!-- Crushing -->
+        <div class="sectionRow" id="crushRow">
+          <div class="leftIcon" id="crushIcon"></div>
+          <div class="sectionContent">
+            <div class="sectionHdr">
+              <div class="sectionTitle">Crushing</div>
+              <div class="sectionStatus" id="crushStatus"></div>
+            </div>
+            <div class="sectionBox" id="crushDetails"></div>
+          </div>
+        </div>
+
+        <!-- Dividing -->
+        <div class="sectionRow" id="divideRow">
+          <div class="leftIcon" id="divideIcon"></div>
+          <div class="sectionContent">
+            <div class="sectionHdr">
+              <div class="sectionTitle">Dividing</div>
+              <div class="sectionStatus" id="divideStatus"></div>
+            </div>
+            <div class="sectionBox" id="divideDetails"></div>
+          </div>
+        </div>
+
+        <!-- Important warnings -->
+        <div class="callout warnCallout" id="warnCallout" style="display:none">
+          <div class="calloutLeft"></div>
+          <div class="calloutBody">
+            <div class="calloutTitle">
+              <span class="calloutIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.3 3.3L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0z"></path>
+                  <path d="M12 9v4"></path>
+                  <path d="M12 17h.01"></path>
+                </svg>
+              </span>
+              Important Warnings
+            </div>
+            <div class="calloutText" id="warnText"></div>
+          </div>
+        </div>
+
+        <!-- Alternatives -->
+        <div class="callout infoCallout" id="altCallout" style="display:none">
+          <div class="calloutLeft"></div>
+          <div class="calloutBody">
+            <div class="calloutTitle">
+              <span class="calloutIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 10v6"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </span>
+              Alternative Formulations
+            </div>
+            <div class="calloutText" id="altText"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
